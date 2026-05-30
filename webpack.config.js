@@ -11,15 +11,24 @@ var config = {
     filename: 'bundle.js',
     publicPath: '/app/'
   },
+  resolve: {
+    extensions: ['.js', '.jsx']
+  },
   module: {
     rules: [
       {
-        test: /\.js$/,
+        test: /\.[jt]sx?$/,
         include: APP_DIR,
+        exclude: /node_modules/,
         use: {
           loader: 'babel-loader',
           options: {
-            presets: ['@babel/preset-env', '@babel/preset-react']
+            babelrc: false,
+            configFile: false,
+            presets: [
+              ['@babel/preset-env', { modules: 'commonjs' }],
+              '@babel/preset-react'
+            ]
           }
         }
       }
